@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "사람인 기업 필터",
+  "version": "1.0.0",
+  "description": "등록한 기업의 채용공고만 내 화면에서 자동으로 숨깁니다. 목록은 크롬에만 저장됩니다.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "사람인 기업 필터",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [{
+    "matches": [
+      "https://*.saramin.co.kr/zf_user/jobs/list/*",
+      "https://*.saramin.co.kr/zf_user/search*"
+    ],
+    "js": ["filter-core.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_start"
+  }]
+}

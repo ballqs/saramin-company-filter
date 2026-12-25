@@ -1,0 +1,16 @@
+# Dependencies / development output
+node_modules/
+coverage/
+*.log
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Personal lists and local test captures
+backup/
+backups/
+local/
+*.local.json
+screenshots-private/

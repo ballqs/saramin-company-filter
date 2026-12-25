@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사람인 기업 필터</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img src="icons/icon48.png" class="brand-icon" alt="">
+    <div class="heading">
+      <h1>사람인 기업 필터</h1>
+      <p>내 크롬에서만 공고 숨기기</p>
+    </div>
+    <label class="switch" title="필터 활성화">
+      <input id="enabled" type="checkbox" role="switch" aria-label="기업 필터 활성화" disabled>
+      <span class="switch-track" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">등록 기업</span>
+      <strong id="company-count">0</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">현재 검색 목록 숨김</span>
+      <strong id="hidden-count">—</strong>
+    </div>
+  </div>
+  <p id="page-status" class="page-status" aria-live="polite">현재 페이지 확인 중…</p>
+
+  <main>
+    <form id="add-form">
+      <label for="new-company" class="section-label">제외 기업 추가</label>
+      <textarea id="new-company" rows="2" placeholder="기업명 입력 (여러 개는 쉼표 또는 줄바꿈)" maxlength="10000" disabled></textarea>
+      <button type="submit" class="primary" id="add-button" disabled>목록에 추가</button>
+    </form>
+
+    <section class="companies" aria-label="제외 기업 목록">
+      <div class="section-head">
+        <h2 class="section-label">제외 기업 목록</h2>
+        <input id="list-search" type="search" placeholder="목록 검색" aria-label="등록 기업 검색" disabled>
+      </div>
+      <ul id="company-list" aria-label="등록 기업"></ul>
+      <p id="empty-state">등록한 기업이 없습니다.</p>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <div class="backup-actions">
+      <button type="button" id="export-button" class="secondary" disabled>JSON 백업</button>
+      <button type="button" id="import-button" class="secondary" disabled>백업 가져오기</button>
+    </div>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+    <p class="privacy"><span class="lock" aria-hidden="true">●</span> 브라우저에서만 숨깁니다. 사람인 전체 건수는 유지됩니다.</p>
+  </footer>
+  <script src="filter-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
